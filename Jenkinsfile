@@ -2,8 +2,8 @@
     agent any
 
     environment {
-        DOCKER_IMAGE = 'your-dockerhub-username/jenkins-demo'
-        DOCKER_CREDENTIALS = 'dockerhub-credentials'
+        DOCKER_IMAGE = 'pratikshamudagl/z1'
+        DOCKER_CREDENTIALS = 'dockerfile_credentials'
     }
 
     stages {
@@ -32,7 +32,7 @@
             steps {
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'dockerhub-credentials',
+                        credentialsId: 'dockerfile_credentials',
                         usernameVariable: 'DOCKER_USER',
                         passwordVariable: 'DOCKER_PASS'
                     )
